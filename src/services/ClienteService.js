@@ -6,6 +6,14 @@ class ClienteService {
     return api.get('/clientes', authHeader());
   }
 
+  getMiPerfil() {
+    return api.get('/clientes/mi-perfil', authHeader());
+  }
+
+  updateMiPerfil(datos) {
+    return api.put('/clientes/mi-perfil', datos, authHeader());
+  }
+
   getClienteById(id) {
     return api.get(`/clientes/${id}`, authHeader());
   }

@@ -1,15 +1,23 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCarrito } from '../context/CarritoContext';
+import { useAuth } from '../context/AuthContext';
 import OrdenService from '../services/OrdenService';
 
 function Carrito() {
   const { carrito, quitarDelCarrito, vaciarCarrito } = useCarrito();
+  const { usuario } = useAuth();
+  const navigate = useNavigate();
 
   const total = carrito.reduce((suma, item) => suma + item.precio * item.cantidad, 0);
 
   const handleFinalizar = async () => {
     if (carrito.length === 0) {
       alert('Tu carrito está vacío');
+      return;
+    }
+    if (!usuario) {
+      alert('Debes iniciar sesión para finalizar tu compra.');
+      navigate('/login');
       return;
     }
     try {

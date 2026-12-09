@@ -123,6 +123,22 @@ describe('Registro', () => {
     expect(ultimoMensaje).toBe('Las contraseñas no coinciden');
   });
 
+  it('Debe mostrar un error si el correo pertenece a un dominio no permitido', () => {
+    dibujarRegistro();
+
+    fireEvent.change(screen.getByLabelText(/^Nombre:/i), { target: { value: 'Juan' } });
+    fireEvent.change(screen.getByLabelText(/^Apellido:/i), { target: { value: 'Pérez' } });
+    fireEvent.change(screen.getByLabelText(/RUT:/i), { target: { value: '12345678-9' } });
+    fireEvent.change(screen.getByLabelText(/Correo electrónico:/i), { target: { value: 'juan@yahoo.com' } });
+    fireEvent.change(screen.getByLabelText(/^Contraseña:/i), { target: { value: 'abcdef' } });
+    fireEvent.change(screen.getByLabelText(/Confirmar Contraseña:/i), { target: { value: 'abcdef' } });
+    fireEvent.change(screen.getByLabelText(/Fecha de nacimiento:/i), { target: { value: '2000-01-01' } });
+    fireEvent.change(screen.getByLabelText(/Objetivo Nutricional:/i), { target: { value: 'peso' } });
+    fireEvent.click(screen.getByRole('button', { name: /Registrarse/i }));
+
+    expect(ultimoMensaje).toBe('Ingrese un correo valido (@gmail.com, @outlook.com o @duocuc.cl)');
+  });
+
   it('Debe registrar correctamente cuando todos los datos son válidos', async () => {
     dibujarRegistro();
 

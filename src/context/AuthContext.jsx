@@ -18,7 +18,12 @@ export function AuthProvider({ children }) {
       await AuthService.registro({
         username: datos.email,
         email: datos.email,
-        password: datos.password
+        password: datos.password,
+        nombre: datos.nombre,
+        apellido: datos.apellido,
+        rut: datos.rut,
+        fechaNacimiento: datos.fechaNacimiento,
+        objetivo: datos.objetivo
       });
 
       const loginDatos = await AuthService.login(datos.email, datos.password);
