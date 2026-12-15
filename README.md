@@ -1,4 +1,4 @@
-# NutriVida — Frontend (React)
+# NutriVida - Frontend (React)
 
 Interfaz web de la plataforma de nutrición NutriVida. Desarrollada con React 19, Vite, React Router y Axios.
 
@@ -35,6 +35,9 @@ La aplicación queda disponible en `http://localhost:5173`.
 |---------|-----------|-------|
 | admin   | admin123  | ADMIN |
 | user    | user123   | USER  |
+| juan    | juan123   | USER  |
+| maria   | maria123  | USER  |
+| pedro   | pedro123  | USER  |
 
 ---
 
@@ -85,5 +88,5 @@ La sesión persiste en `localStorage` (clave `nutrivida_sesion`) y se restaura a
 - Carrito de compra que genera órdenes reales en la base de datos
 - Login con JWT y roles USER/ADMIN
 - Registro de nuevos usuarios (rol USER)
-- Panel de administración con CRUD completo de planes, clientes y profesionales
-- Vista "Mi Perfil" con el historial de órdenes del usuario
+- Panel de administración para CRUD de planes y profesionales, y gestión/edición de clientes registrados
+- Vista "Mi Perfil" editable con favoritos e historial de órdenes del usuario

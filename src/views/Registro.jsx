@@ -13,56 +13,63 @@ function Registro() {
   const [pass2, setPass2] = useState('');
   const [fenac, setFenac] = useState('');
   const [objetivo, setObjetivo] = useState('');
+  const [errorMensaje, setErrorMensaje] = useState('');
   const { registrarUsuario } = useAuth();
   const navigate = useNavigate();
 
+  const mostrarError = (msg) => {
+    setErrorMensaje(msg);
+    alert(msg);
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setErrorMensaje('');
 
     if (nombre.trim() === '') {
-      alert('El nombre esta vacio!');
+      mostrarError('El nombre esta vacio!');
       return;
     }
 
     if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/.test(nombre)) {
-      alert('El nombre solo debe contener letras');
+      mostrarError('El nombre solo debe contener letras');
       return;
     }
 
     if (apellido.trim() === '') {
-      alert('El apellido está vacio!');
+      mostrarError('El apellido está vacio!');
       return;
     }
 
     if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/.test(apellido)) {
-      alert('El apellido solo debe contener letras');
+      mostrarError('El apellido solo debe contener letras');
       return;
     }
 
     const vRut = /^(0?[1-9][0-9]{6}|[1-9][0-9]{7})-[0-9kK]$/;
     if (!vRut.test(rut)) {
-      alert('El RUT debe tener el formato 12345678-9 (sin puntos y con guion)');
+      mostrarError('El RUT debe tener el formato 12345678-9 (sin puntos y con guion)');
       return;
     }
 
     const vCorreo = /^[^\s@]+@(gmail\.com|outlook\.com|duocuc\.cl)$/;
     if (!vCorreo.test(email)) {
-      alert('Ingrese un correo valido (@gmail.com, @outlook.com o @duocuc.cl)');
+      mostrarError('Ingrese un correo valido (@gmail.com, @outlook.com o @duocuc.cl)');
       return;
     }
 
     if (pass.length < 6) {
-      alert('La contraseña debe tener al menos 6 caracteres');
+      mostrarError('La contraseña debe tener al menos 6 caracteres');
       return;
     }
 
     if (pass !== pass2) {
-      alert('Las contraseñas no coinciden');
+      mostrarError('Las contraseñas no coinciden');
       return;
     }
 
     if (!fenac) {
-      alert('Ingrese su fecha de nacimiento.');
+      mostrarError('Ingrese su fecha de nacimiento.');
       return;
     }
 
@@ -75,12 +82,12 @@ function Registro() {
     }
 
     if (edad < 18) {
-      alert('Debes ser mayor de 18 años para registrarte');
+      mostrarError('Debes ser mayor de 18 años para registrarte');
       return;
     }
 
     if (objetivo === '') {
-      alert('Por favor, seleccione su objetivo nutricional');
+      mostrarError('Por favor, seleccione su objetivo nutricional');
       return;
     }
 
@@ -95,7 +102,7 @@ function Registro() {
     });
 
     if (!resultado.exito) {
-      alert(resultado.mensaje);
+      mostrarError(resultado.mensaje);
       return;
     }
 
@@ -116,6 +123,7 @@ function Registro() {
                 type="text"
                 className="caja"
                 placeholder="Ingrese su nombre"
+                autoComplete="given-name"
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
               />
@@ -127,6 +135,7 @@ function Registro() {
                 type="text"
                 className="caja"
                 placeholder="Ingrese su apellido"
+                autoComplete="family-name"
                 value={apellido}
                 onChange={(e) => setApellido(e.target.value)}
               />
@@ -153,6 +162,7 @@ function Registro() {
                 type="email"
                 className="caja"
                 placeholder="ejemplo@correo.com"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -166,6 +176,7 @@ function Registro() {
                 type="password"
                 className="caja"
                 placeholder="Cree una contraseña"
+                autoComplete="new-password"
                 value={pass}
                 onChange={(e) => setPass(e.target.value)}
               />
@@ -177,6 +188,7 @@ function Registro() {
                 type="password"
                 className="caja"
                 placeholder="Repita su contraseña"
+                autoComplete="new-password"
                 value={pass2}
                 onChange={(e) => setPass2(e.target.value)}
               />
@@ -187,6 +199,7 @@ function Registro() {
               <Form.Control
                 type="date"
                 className="caja"
+                autoComplete="bday"
                 value={fenac}
                 onChange={(e) => setFenac(e.target.value)}
               />
@@ -206,6 +219,12 @@ function Registro() {
                 <option value="vegano">Alimentación vegetariana / vegana</option>
               </Form.Select>
             </Form.Group>
+
+            {errorMensaje && (
+              <div className="alert alert-danger py-2" role="alert">
+                {errorMensaje}
+              </div>
+            )}
 
             <Button type="submit" className="btn-principal" style={{ marginTop: '10px' }}>
               Registrarse

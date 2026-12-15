@@ -3,7 +3,7 @@ import { useCarrito } from '../context/CarritoContext';
 import { useAuth } from '../context/AuthContext';
 import logoNutriVida from '../assets/img/logo-nutrivida.png';
 
-function Header({ titulo, subtitulo, itemsMenu }) {
+function Header({ titulo, itemsMenu }) {
   const { carrito } = useCarrito();
   const { usuario, cerrarSesion } = useAuth();
   const navigate = useNavigate();
